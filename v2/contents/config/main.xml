@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="updateInterval" type="Int">
+      <default>2000</default>
+    </entry>
+    <entry name="showNetwork" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showCpu" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showRam" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showGpu" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showVram" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="tempUnit" type="String">
+      <default>C</default>
+    </entry>
+    <entry name="gpuVendor" type="String">
+      <default>auto</default>
+    </entry>
+    <entry name="gpuIndex" type="Int">
+      <default>0</default>
+    </entry>
+    <entry name="networkInterface" type="String">
+      <default></default>
+    </entry>
+  </group>
+
+  <group name="Appearance">
+    <entry name="widgetTitle" type="String">
+      <default>System Monitor</default>
+    </entry>
+    <entry name="accentColor" type="String">
+      <default>#00f0ff</default>
+    </entry>
+    <entry name="backgroundOpacity" type="Double">
+      <default>0.22</default>
+    </entry>
+    <entry name="cornerRadius" type="Int">
+      <default>14</default>
+    </entry>
+  </group>
+</kcfg>
