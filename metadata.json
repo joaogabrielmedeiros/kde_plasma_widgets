@@ -2,18 +2,18 @@
     "KPlugin": {
         "Id": "org.kde.plasma.sysmonitor.modern",
         "Name": "Modern SysMonitor",
-        "Description": "Monitor de sistema moderno e transparente (CPU, GPU, RAM, Rede)",
+        "Description": "Modern glassmorphic system monitor for Plasma 6 with NVIDIA, AMD & Intel GPU support, native settings dialog, and hardened stateless telemetry",
         "Icon": "utilities-system-monitor",
-        "Version": "1.1",
+        "Version": "2.0.0",
         "Authors": [
             {
-                "Name": "Joao Gabriel Medeiros by Gemini CLI",
-                "Email": "jgm.canais@gmail.com"
+                "Name": "Joao Gabriel Medeiros"
             }
         ],
         "Category": "System Information",
         "License": "GPL-2.0-or-later",
-        "Website": "https://kde.org/"
+        "Website": "https://github.com/joaogabrielmedeiros/kde_plasma_widgets",
+        "BugReportUrl": "https://github.com/joaogabrielmedeiros/kde_plasma_widgets/issues"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"

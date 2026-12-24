@@ -7,8 +7,8 @@
 __pycache__/
 *.pyc
 
-# Local state files
-/tmp/sysmonitor_state.json
-
 # Built packages
 *.plasmoid
+
+# Local design drafts (not part of the release)
+monitormodelo.png
