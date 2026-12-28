@@ -10,9 +10,13 @@ KCM.SimpleKCM {
     id: configAppearance
 
     property alias cfg_widgetTitle: titleField.text
+    property alias cfg_showUptime: showUptimeCheck.checked
+    property string cfg_themePreset
+    property alias cfg_followPlasmaAccent: followAccentCheck.checked
     property string cfg_accentColor
     property alias cfg_backgroundOpacity: opacitySlider.value
     property alias cfg_cornerRadius: radiusSpin.value
+    property string cfg_meterStyle
 
     readonly property var accentPresets: [
         { name: "Cyber Cyan", hex: "#00f0ff" },
@@ -25,7 +29,7 @@ KCM.SimpleKCM {
 
     ColorDialog {
         id: accentColorDialog
-        title: "Escolher cor de destaque"
+        title: i18n("Choose Accent Color")
         selectedColor: configAppearance.cfg_accentColor || "#00f0ff"
         onAccepted: {
             configAppearance.cfg_accentColor = selectedColor.toString();
@@ -35,14 +39,54 @@ KCM.SimpleKCM {
     Kirigami.FormLayout {
         QQC2.TextField {
             id: titleField
-            Kirigami.FormData.label: "Título do widget:"
-            placeholderText: "System Monitor"
+            Kirigami.FormData.label: i18n("Widget title:")
+            placeholderText: i18n("System Monitor")
             maximumLength: 40
         }
 
+        QQC2.CheckBox {
+            id: showUptimeCheck
+            text: i18n("Show system uptime in header")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Theme & Colors")
+        }
+
+        QQC2.ComboBox {
+            id: themePresetCombo
+            Kirigami.FormData.label: i18n("Theme preset:")
+            model: [
+                { text: i18n("Cyberpunk Glass (Dark)"), value: "cyberpunk" },
+                { text: i18n("OLED Pure Black"), value: "oled" },
+                { text: i18n("Minimal Flat"), value: "minimal" },
+                { text: i18n("Light Frosted Glass"), value: "light" }
+            ]
+            textRole: "text"
+            currentIndex: {
+                for (var i = 0; i < model.length; i++) {
+                    if (model[i].value === configAppearance.cfg_themePreset) return i;
+                }
+                return 0;
+            }
+            onActivated: function(idx) {
+                if (idx >= 0 && idx < model.length) {
+                    configAppearance.cfg_themePreset = model[idx].value;
+                }
+            }
+        }
+
+        QQC2.CheckBox {
+            id: followAccentCheck
+            text: i18n("Follow Plasma system accent color")
+        }
+
         RowLayout {
-            Kirigami.FormData.label: "Cor de destaque:"
+            Kirigami.FormData.label: i18n("Accent color:")
             spacing: Kirigami.Units.smallSpacing
+            enabled: !followAccentCheck.checked
+            opacity: enabled ? 1.0 : 0.45
 
             Repeater {
                 model: configAppearance.accentPresets
@@ -68,7 +112,7 @@ KCM.SimpleKCM {
             }
 
             QQC2.Button {
-                text: "Personalizar..."
+                text: i18n("Custom...")
                 icon.name: "color-picker"
                 onClicked: {
                     accentColorDialog.selectedColor = configAppearance.cfg_accentColor || "#00f0ff";
@@ -78,13 +122,33 @@ KCM.SimpleKCM {
         }
 
         QQC2.Label {
-            text: "Cor atual: " + (configAppearance.cfg_accentColor || "#00f0ff")
+            visible: !followAccentCheck.checked
+            text: i18n("Current color:") + " " + (configAppearance.cfg_accentColor || "#00f0ff")
             font: Kirigami.Theme.smallFont
             opacity: 0.75
         }
 
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Surface & Meters")
+        }
+
+        QQC2.ComboBox {
+            id: meterStyleCombo
+            Kirigami.FormData.label: i18n("Meter style:")
+            model: [
+                { text: i18n("Segmented LED Bars"), value: "segmented" },
+                { text: i18n("Smooth Wave History Charts"), value: "wave" }
+            ]
+            textRole: "text"
+            currentIndex: configAppearance.cfg_meterStyle === "wave" ? 1 : 0
+            onActivated: function(idx) {
+                configAppearance.cfg_meterStyle = (idx === 1) ? "wave" : "segmented";
+            }
+        }
+
         RowLayout {
-            Kirigami.FormData.label: "Opacidade do fundo:"
+            Kirigami.FormData.label: i18n("Background opacity:")
             spacing: Kirigami.Units.smallSpacing
 
             QQC2.Slider {
@@ -104,7 +168,7 @@ KCM.SimpleKCM {
 
         QQC2.SpinBox {
             id: radiusSpin
-            Kirigami.FormData.label: "Raio das bordas:"
+            Kirigami.FormData.label: i18n("Corner radius:")
             from: 0
             to: 30
             stepSize: 1

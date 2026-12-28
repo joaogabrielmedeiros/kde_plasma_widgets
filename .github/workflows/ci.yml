@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile translations
+        run: python3 scripts/compile-mo.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate metadata, KConfig XML, and QML i18n coverage
+        run: |
+          python3 - <<'EOF'
+          import glob, json, re, sys, xml.etree.ElementTree as ET
+          import importlib.util
+
+          meta = json.load(open("metadata.json", encoding="utf-8"))
+          assert meta["KPlugin"]["Id"] == "org.kde.plasma.sysmonitor.modern"
+          assert meta["KPackageStructure"] == "Plasma/Applet"
+          ET.parse("contents/config/main.xml")
+
+          spec = importlib.util.spec_from_file_location("compile_mo", "scripts/compile-mo.py")
+          cm = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(cm)
+          po = cm.parse_po("translate/pt_BR.po")
+
+          missing = []
+          for qf in sorted(glob.glob("contents/**/*.qml", recursive=True)):
+              txt = open(qf, encoding="utf-8").read()
+              assert txt.count("{") == txt.count("}"), f"Unbalanced braces in {qf}"
+              assert txt.count("(") == txt.count(")"), f"Unbalanced parens in {qf}"
+              for m in re.finditer(r'i18n\(\s*"([^"]+)"', txt):
+                  if m.group(1) not in po:
+                      missing.append((qf, m.group(1)))
+          if missing:
+              print("Missing pt_BR translations:", missing)
+              sys.exit(1)
+          print("All metadata, XML, QML balance, and i18n checks passed!")
+          EOF
+
+      - name: Build .plasmoid package
+        run: bash scripts/build-plasmoid.sh
+
+      - name: Upload .plasmoid artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-sysmonitor-plasmoid
+          path: "*.plasmoid"
+          if-no-files-found: error

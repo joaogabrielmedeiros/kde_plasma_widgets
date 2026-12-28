@@ -1,0 +1,305 @@
+# Brazilian Portuguese translation for Modern SysMonitor v3.0.0
+msgid ""
+msgstr ""
+"Project-Id-Version: Modern SysMonitor 3.0.0\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Appearance"
+msgstr "Aparência"
+
+msgid "Layout & Cards"
+msgstr "Layout e Cards"
+
+msgid "System Monitor"
+msgstr "Monitor do Sistema"
+
+msgid "Up %1d %2h %3m"
+msgstr "Ativo há %1d %2h %3m"
+
+msgid "Up %1h %2m"
+msgstr "Ativo há %1h %2m"
+
+msgid "Up %1m"
+msgstr "Ativo há %1m"
+
+msgid "Paused"
+msgstr "Pausado"
+
+msgid "Peak:"
+msgstr "Pico:"
+
+msgid "Resume updates"
+msgstr "Retomar atualizações"
+
+msgid "Pause updates"
+msgstr "Pausar atualizações"
+
+msgid "Open Plasma System Monitor"
+msgstr "Abrir Monitor do Sistema do Plasma"
+
+msgid "Configure Modern SysMonitor"
+msgstr "Configurar Modern SysMonitor"
+
+msgid "CPU: %1% (%2)"
+msgstr "CPU: %1% (%2)"
+
+msgid "RAM: %1 / %2 GB (%3%)"
+msgstr "RAM: %1 / %2 GB (%3%)"
+
+msgid "GPU: %1% (%2)"
+msgstr "GPU: %1% (%2)"
+
+msgid "Net: ↓ %1  ↑ %2"
+msgstr "Rede: ↓ %1  ↑ %2"
+
+msgid "Disk (%1): %2%"
+msgstr "Disco (%1): %2%"
+
+msgid "NETWORK"
+msgstr "REDE"
+
+msgid "Download:"
+msgstr "Download:"
+
+msgid "Upload:"
+msgstr "Upload:"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Usage:"
+msgstr "Uso:"
+
+msgid "Temp:"
+msgstr "Temp:"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "Swap:"
+msgstr "Swap:"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Power:"
+msgstr "Potência:"
+
+msgid "Fan:"
+msgstr "Fan:"
+
+msgid "VRAM"
+msgstr "VRAM"
+
+msgid "Shared RAM (iGPU)"
+msgstr "RAM Compartilhada (iGPU)"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "DISK"
+msgstr "DISCO"
+
+msgid "Unavailable"
+msgstr "Indisponível"
+
+msgid "BATTERY"
+msgstr "BATERIA"
+
+msgid "Charge:"
+msgstr "Carga:"
+
+msgid "Update interval:"
+msgstr "Intervalo de atualização:"
+
+msgid "Temperature unit:"
+msgstr "Unidade de temperatura:"
+
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+msgid "Network speed unit:"
+msgstr "Unidade de velocidade de rede:"
+
+msgid "Bytes/s (KB/s, MB/s)"
+msgstr "Bytes/s (KB/s, MB/s)"
+
+msgid "Bits/s (Kbps, Mbps)"
+msgstr "Bits/s (Kbps, Mbps)"
+
+msgid "Panel compact view:"
+msgstr "Modo compacto no painel:"
+
+msgid "Icon only"
+msgstr "Apenas ícone"
+
+msgid "Inline CPU & RAM"
+msgstr "CPU e RAM no painel"
+
+msgid "Inline CPU, RAM & Download"
+msgstr "CPU, RAM e Download no painel"
+
+msgid "Inline CPU & GPU"
+msgstr "CPU e GPU no painel"
+
+msgid "Telemetry Details"
+msgstr "Detalhes da Telemetria"
+
+msgid "Show Swap / ZRAM bar inside RAM card"
+msgstr "Mostrar barra de Swap / ZRAM no card de RAM"
+
+msgid "Show per-core CPU equalizer by default (also clickable on CPU card)"
+msgstr "Mostrar equalizador por núcleo na CPU por padrão (também alternável clicando no card)"
+
+msgid "Sensors & Hardware"
+msgstr "Sensores e Hardware"
+
+msgid "GPU vendor:"
+msgstr "Fabricante da GPU:"
+
+msgid "Auto (NVIDIA / AMD / Intel)"
+msgstr "Automático (NVIDIA / AMD / Intel)"
+
+msgid "GPU index:"
+msgstr "Índice da GPU:"
+
+msgid "Detected:"
+msgstr "Detectados:"
+
+msgid "Network interface:"
+msgstr "Interface de rede:"
+
+msgid "All active (auto)"
+msgstr "Todas ativas (automático)"
+
+msgid "Disk mount point:"
+msgstr "Ponto de montagem do disco:"
+
+msgid "Visual Alerts"
+msgstr "Alertas Visuais"
+
+msgid "Highlight cards on high temperature, critical usage, or low battery"
+msgstr "Destacar cards em alta temperatura, uso crítico ou bateria baixa"
+
+msgid "CPU thermal alert:"
+msgstr "Alerta térmico da CPU:"
+
+msgid "GPU thermal alert:"
+msgstr "Alerta térmico da GPU:"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "Choose Accent Color"
+msgstr "Escolher cor de destaque"
+
+msgid "Widget title:"
+msgstr "Título do widget:"
+
+msgid "Show system uptime in header"
+msgstr "Mostrar tempo de atividade (uptime) no cabeçalho"
+
+msgid "Theme & Colors"
+msgstr "Tema e Cores"
+
+msgid "Theme preset:"
+msgstr "Tema visual:"
+
+msgid "Cyberpunk Glass (Dark)"
+msgstr "Cyberpunk Glass (Escuro)"
+
+msgid "OLED Pure Black"
+msgstr "OLED Preto Puro"
+
+msgid "Minimal Flat"
+msgstr "Minimalista Flat"
+
+msgid "Light Frosted Glass"
+msgstr "Vidro Fosco Claro"
+
+msgid "Follow Plasma system accent color"
+msgstr "Seguir cor de destaque do tema do Plasma"
+
+msgid "Accent color:"
+msgstr "Cor de destaque:"
+
+msgid "Custom..."
+msgstr "Personalizar..."
+
+msgid "Current color:"
+msgstr "Cor atual:"
+
+msgid "Surface & Meters"
+msgstr "Superfície e Medidores"
+
+msgid "Meter style:"
+msgstr "Estilo dos medidores:"
+
+msgid "Segmented LED Bars"
+msgstr "Barras Segmentadas (LED)"
+
+msgid "Smooth Wave History Charts"
+msgstr "Gráficos de Onda Contínua"
+
+msgid "Background opacity:"
+msgstr "Opacidade do fundo:"
+
+msgid "Corner radius:"
+msgstr "Raio das bordas:"
+
+msgid "Layout mode:"
+msgstr "Modo de layout:"
+
+msgid "Auto (Responsive to widget size)"
+msgstr "Automático (Responsivo ao tamanho)"
+
+msgid "Vertical (1 Column)"
+msgstr "Vertical (1 Coluna)"
+
+msgid "Grid (2 Columns)"
+msgstr "Grade (2 Colunas)"
+
+msgid "Horizontal (HUD Bar)"
+msgstr "Horizontal (Barra HUD)"
+
+msgid "Visible Cards & Display Order"
+msgstr "Cards Visíveis e Ordem de Exibição"
+
+msgid "Network (Download / Upload)"
+msgstr "Rede (Download / Upload)"
+
+msgid "CPU (Usage, Frequency & Temp)"
+msgstr "CPU (Uso, Frequência e Temperatura)"
+
+msgid "RAM & Swap Memory"
+msgstr "Memória RAM e Swap"
+
+msgid "GPU (Usage, Temp, Power & Fan)"
+msgstr "GPU (Uso, Temperatura, Potência e Fan)"
+
+msgid "VRAM (GPU Memory)"
+msgstr "VRAM (Memória da GPU)"
+
+msgid "Disk (Space, I/O & NVMe Temp)"
+msgstr "Disco (Espaço, I/O e Temp NVMe)"
+
+msgid "Battery (Auto-hidden on desktops)"
+msgstr "Bateria (Oculta automaticamente em desktops)"
+
+msgid "Move up"
+msgstr "Mover para cima"
+
+msgid "Move down"
+msgstr "Mover para baixo"
+
+msgid "Reset Default Order"
+msgstr "Restaurar ordem padrão"

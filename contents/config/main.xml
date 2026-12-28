@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      xsi:schemaLocation="http://www.w3.org/standards/kcfg/1.0
       http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <kcfgfile name=""/>
 
@@ -24,8 +24,23 @@
     <entry name="showVram" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="showDisk" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showBattery" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showSwap" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showPerCoreCpu" type="Bool">
+      <default>false</default>
+    </entry>
     <entry name="tempUnit" type="String">
       <default>C</default>
+    </entry>
+    <entry name="netUnit" type="String">
+      <default>bytes</default>
     </entry>
     <entry name="gpuVendor" type="String">
       <default>auto</default>
@@ -36,11 +51,35 @@
     <entry name="networkInterface" type="String">
       <default></default>
     </entry>
+    <entry name="diskMount" type="String">
+      <default>/</default>
+    </entry>
+    <entry name="enableAlerts" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="cpuTempAlert" type="Int">
+      <default>85</default>
+    </entry>
+    <entry name="gpuTempAlert" type="Int">
+      <default>85</default>
+    </entry>
+    <entry name="panelMetricsMode" type="String">
+      <default>cpu_ram</default>
+    </entry>
   </group>
 
   <group name="Appearance">
     <entry name="widgetTitle" type="String">
       <default>System Monitor</default>
+    </entry>
+    <entry name="showUptime" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="themePreset" type="String">
+      <default>cyberpunk</default>
+    </entry>
+    <entry name="followPlasmaAccent" type="Bool">
+      <default>false</default>
     </entry>
     <entry name="accentColor" type="String">
       <default>#00f0ff</default>
@@ -50,6 +89,15 @@
     </entry>
     <entry name="cornerRadius" type="Int">
       <default>14</default>
+    </entry>
+    <entry name="layoutMode" type="String">
+      <default>auto</default>
+    </entry>
+    <entry name="meterStyle" type="String">
+      <default>segmented</default>
+    </entry>
+    <entry name="cardOrder" type="String">
+      <default>network,cpu,ram,gpu,vram,disk,battery</default>
     </entry>
   </group>
 </kcfg>

@@ -2,9 +2,9 @@
     "KPlugin": {
         "Id": "org.kde.plasma.sysmonitor.modern",
         "Name": "Modern SysMonitor",
-        "Description": "Modern glassmorphic system monitor for Plasma 6 with NVIDIA, AMD & Intel GPU support, native settings dialog, and hardened stateless telemetry",
+        "Description": "Modern glassmorphic system monitor for Plasma 6 with responsive layouts, inline panel metrics, NVIDIA/AMD/Intel GPU, Disk I/O, Battery, Swap, alerts, and hardened stateless telemetry",
         "Icon": "utilities-system-monitor",
-        "Version": "2.0.0",
+        "Version": "3.0.0",
         "Authors": [
             {
                 "Name": "Joao Gabriel Medeiros"

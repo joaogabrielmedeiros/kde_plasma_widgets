@@ -2,6 +2,35 @@
 
 All notable changes to **Modern SysMonitor** are documented in this file.
 
+## [3.0.0] - 2026-12-28
+
+### Added
+- **Responsive Multi-Layout Engine**: Automatically adapts between **Vertical (1 Column)**, **Grid (2 Columns)**, and **Horizontal (HUD Bar)** based on widget dimensions, or lets users force any layout mode in **Settings -> Layout & Cards**.
+- **Card Reordering & Management**: New **Layout & Cards** settings tab with visibility toggles, Move Up / Move Down reordering, and one-click reset.
+- **Inline Panel Telemetry (`compactRepresentation`)**: When placed in a Plasma panel, displays live compact readouts (`CPU & RAM`, `CPU, RAM & Download`, `CPU & GPU`, or `Icon only`) with a rich multi-line hover tooltip.
+- **New Hardware Telemetry Cards & Metrics**:
+  - **Disk & I/O Card**: Mounted filesystem usage (with bind-mount deduplication), live Read/Write block I/O speeds + wave chart, and NVMe/SATA `hwmon` temperature.
+  - **Battery Card**: Automatic laptop battery detection (skipping peripheral device batteries such as wireless mice), charging state, power draw (`W`), and estimated time remaining; automatically hidden on desktops.
+  - **CPU Enhancements**: Live average frequency (`GHz`) in card header and interactive **Per-Core Equalizer** (toggleable via settings or by clicking the CPU card).
+  - **RAM Swap / ZRAM**: Compact Swap/ZRAM usage bar and header badge inside the RAM card.
+  - **GPU Power & Fan**: Displays GPU wattage (`W`) and fan speed (`%` or `RPM`) when reported by NVIDIA, AMD, or Intel drivers.
+  - **Network Units & Peak**: Switch between `Bytes/s` (`KB/s`, `MB/s`) and `Bits/s` (`Kbps`, `Mbps`), with rolling window download peak readout.
+- **Themes, Plasma Accent & Meter Styles**:
+  - 4 theme presets: **Cyberpunk Glass (Dark)**, **OLED Pure Black**, **Minimal Flat**, and **Light Frosted Glass**.
+  - Option to **follow Plasma's system accent color** (`Kirigami.Theme.highlightColor`).
+  - Choice of **Segmented LED Bars** or **Smooth Wave History Charts** for CPU, RAM, GPU, and VRAM.
+- **Visual Alerts**: Configurable thermal alert thresholds for CPU/GPU and low-battery warnings with pulsing alert borders and dynamic segment coloring.
+- **Interactive Header Controls**: Pause/Resume live updates, one-click launch of **KDE Plasma System Monitor**, optional system uptime subtitle, and Settings trigger.
+- **Auto-Discovery in Settings**: Automatically detects local network interfaces, GPUs, and mounted disk partitions to populate dropdowns in **Settings -> General**.
+- **Full Internationalization (`i18n`)**: Unified English source strings across widget & settings with compiled **Brazilian Portuguese (`pt_BR`)** translation catalog (`translate/pt_BR.po`).
+- **Modular QML Components, Unit Tests & Build Script**: Extracted reusable components under `contents/ui/components/`, added `tests/test_data.py`, `scripts/compile-mo.py`, and `scripts/build-plasmoid.sh`.
+
+### Improved
+- **True-Scale Thermal Gradient (`ThermalBar.qml`)**: Fixed thermal bars so the full color spectrum maps accurately to temperature (cool accent around 40°C, amber around 70°C, crimson/magenta at 85°C+) instead of stretching the hot end into cool readings.
+- **PCI Lookup Optimization**: Caches resolved AMD/Intel GPU names in QML and passes `--no-pci-lookup` on subsequent ticks, avoiding repeated scans of `pci.ids`.
+- **CPU Thermal Label Priority**: Prioritizes `Package id 0`, `Tctl`, and `Tdie` labels on Intel (`coretemp`) and AMD (`k10temp`/`zenpower`) sensors.
+- **Standardized Card Proportions & Scrollable Container**: Symmetric 26px network wave charts, consistent 20-segment bars, and `Flickable` overflow handling when resized compactly.
+
 ## [2.0.0] - 2026-12-24
 
 ### Added
